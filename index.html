@@ -22,7 +22,7 @@
 :root{
   --bg:#eef2f5; --surface:#ffffff; --ink:#15212c; --muted:#5a6774; --line:#d9e0e7;
   --accent:#0d5d8f; --accent-soft:#dcebf5; --accent-ink:#ffffff; --now:#c2410c;
-  --c1:#5a48c2; --c2:#6f7b88; --c3:#1489c4; --c4:#3550d1; --c5:#d63d33; --c6:#2f8f3a; --c7:#b7791f; --c8:#b03a8a;
+  --c1:#5a48c2; --c2:#6f7b88; --c3:#1489c4; --c4:#3550d1; --c5:#d63d33; --c6:#2f8f3a; --c7:#b7791f; --c8:#b03a8a; --c9:#c9a000; --c10:#0f8a80;
   --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r:12px;
@@ -31,14 +31,14 @@
   :root:not([data-theme="light"]){
     --bg:#0f161d; --surface:#17212b; --ink:#e7edf2; --muted:#9aa8b5; --line:#283643;
     --accent:#5fb0e6; --accent-soft:#16344a; --accent-ink:#0b1a24; --now:#fb923c;
-    --c1:#9a8cf0; --c2:#a3aebb; --c3:#4fb8ec; --c4:#7d93f5; --c5:#f2766d; --c6:#6cc777; --c7:#e0a64a; --c8:#e07bbd;
+    --c1:#9a8cf0; --c2:#a3aebb; --c3:#4fb8ec; --c4:#7d93f5; --c5:#f2766d; --c6:#6cc777; --c7:#e0a64a; --c8:#e07bbd; --c9:#ebc944; --c10:#4fc4b8;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#0f161d; --surface:#17212b; --ink:#e7edf2; --muted:#9aa8b5; --line:#283643;
   --accent:#5fb0e6; --accent-soft:#16344a; --accent-ink:#0b1a24; --now:#fb923c;
-  --c1:#9a8cf0; --c2:#a3aebb; --c3:#4fb8ec; --c4:#7d93f5; --c5:#f2766d; --c6:#6cc777; --c7:#e0a64a; --c8:#e07bbd;
+  --c1:#9a8cf0; --c2:#a3aebb; --c3:#4fb8ec; --c4:#7d93f5; --c5:#f2766d; --c6:#6cc777; --c7:#e0a64a; --c8:#e07bbd; --c9:#ebc944; --c10:#4fc4b8;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -233,7 +233,7 @@ function renderDias(){
   const dias = diasDaSemana();
   const f = dias[0], l = dias[4];
   $("#turmaNome").textContent = turma;
-  $("#semanaLbl").textContent = `Semana de ${f.getDate()} a ${l.getDate()} ${MESES[l.getMonth()]} ${l.getFullYear()}`;
+  $("#semanaLbl").textContent = `Semana de ${f.getDate()}${f.getMonth()!==l.getMonth() ? " " + MESES[f.getMonth()] : ""} a ${l.getDate()} ${MESES[l.getMonth()]} ${l.getFullYear()}`;
 
   const keys0 = dias.map(ymd);
   if(!diaSel || !keys0.includes(diaSel)){
@@ -295,7 +295,11 @@ function renderDia(){
   $("#dayTitle").textContent = `${DIAS[d.getDay()]}, ${d.getDate()} de ${MESES[d.getMonth()]}`;
   $("#dayCount").textContent = aulas.length ? `${aulas.length} tempos · ${aulas[0].ini}–${aulas[aulas.length-1].fim}` : "";
 
-  if(!aulas.length){ $("#list").innerHTML = `<div class="empty">Sem aulas neste dia.</div>`; return; }
+  if(!aulas.length){
+    const feriado = META && META.feriados && META.feriados[diaSel];
+    $("#list").innerHTML = `<div class="empty">${feriado ? `<strong>Feriado</strong><br>${esc(feriado)}` : "Sem aulas neste dia."}</div>`;
+    return;
+  }
 
   let html = "";
   aulas.forEach((a,i) => {

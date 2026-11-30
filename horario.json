@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "atualizado": "2026-11-13T15:01:00+00:00",
+  "atualizado": "2026-11-27T15:59:00+00:00",
   "fonte": "Horário semanal da escola",
   "disciplinas": {
     "sql": {
@@ -57,356 +57,281 @@
       "nome": "Economia",
       "abrev": "Eco",
       "cor": 8
+    },
+    "ef": {
+      "nome": "Educação Física",
+      "abrev": "EF",
+      "cor": 9
     }
   },
   "turmas": {
     "IG02": {
-      "semana": "2026-11-16",
+      "semana": "2026-11-30",
       "aulas": [
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "09:00",
           "fim": "10:00",
-          "disciplina": "aplinf"
+          "disciplina": "eco"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "10:15",
           "fim": "11:15",
-          "disciplina": "aplinf"
+          "disciplina": "eco"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "11:15",
           "fim": "12:15",
           "disciplina": "mat"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "13:10",
           "fim": "14:10",
           "disciplina": "ai"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
+          "inicio": "14:10",
+          "fim": "15:10",
+          "disciplina": "ai"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "09:00",
+          "fim": "10:00",
+          "disciplina": "eco"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "10:15",
+          "fim": "11:15",
+          "disciplina": "eco"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "11:15",
+          "fim": "12:15",
+          "disciplina": "mat"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "13:10",
+          "fim": "14:10",
+          "disciplina": "por"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "14:10",
+          "fim": "15:10",
+          "disciplina": "por"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "15:10",
+          "fim": "16:10",
+          "disciplina": "orgemp"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "09:00",
+          "fim": "10:00",
+          "disciplina": "ef"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "10:15",
+          "fim": "11:15",
+          "disciplina": "ef"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "11:15",
+          "fim": "12:15",
+          "disciplina": "por"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "13:10",
+          "fim": "14:10",
+          "disciplina": "le1"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "14:10",
+          "fim": "15:10",
+          "disciplina": "le1"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "09:00",
+          "fim": "10:00",
+          "disciplina": "le1"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "10:15",
+          "fim": "11:15",
+          "disciplina": "le1"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "11:15",
+          "fim": "12:15",
+          "disciplina": "mat"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "13:10",
+          "fim": "14:10",
+          "disciplina": "orgemp"
+        },
+        {
+          "dia": "2026-12-04",
           "inicio": "14:10",
           "fim": "15:10",
           "disciplina": "orgemp"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-12-04",
           "inicio": "15:10",
           "fim": "16:10",
           "disciplina": "orgemp"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "lingprog"
-        },
-        {
-          "dia": "2026-11-17",
-          "inicio": "15:10",
-          "fim": "16:10",
-          "disciplina": "lingprog"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "le1"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "eco"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "15:10",
-          "fim": "16:10",
-          "disciplina": "eco"
         }
       ]
     },
     "PI02": {
-      "semana": "2026-11-16",
+      "semana": "2026-11-30",
       "aulas": [
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "09:00",
           "fim": "10:00",
           "disciplina": "sql",
           "modulo": "10788"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "10:15",
           "fim": "11:15",
           "disciplina": "sql",
           "modulo": "10788"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "11:15",
           "fim": "12:15",
           "disciplina": "mat"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "13:10",
           "fim": "14:10",
           "disciplina": "ai"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "14:10",
           "fim": "15:10",
-          "disciplina": "cpp",
-          "modulo": "0810"
+          "disciplina": "ai"
         },
         {
-          "dia": "2026-11-16",
+          "dia": "2026-11-30",
           "inicio": "15:10",
           "fim": "16:10",
-          "disciplina": "cpp",
-          "modulo": "0810"
+          "disciplina": "ai"
         },
         {
-          "dia": "2026-11-17",
+          "dia": "2026-12-02",
           "inicio": "09:00",
           "fim": "10:00",
-          "disciplina": "mat"
+          "disciplina": "sql",
+          "modulo": "10788"
         },
         {
-          "dia": "2026-11-17",
+          "dia": "2026-12-02",
           "inicio": "10:15",
           "fim": "11:15",
+          "disciplina": "sql",
+          "modulo": "10788"
+        },
+        {
+          "dia": "2026-12-02",
+          "inicio": "11:15",
+          "fim": "12:15",
           "disciplina": "mat"
         },
         {
-          "dia": "2026-11-17",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "ing"
+          "dia": "2026-12-02",
+          "inicio": "13:10",
+          "fim": "14:10",
+          "disciplina": "por"
         },
         {
-          "dia": "2026-11-17",
+          "dia": "2026-12-02",
+          "inicio": "14:10",
+          "fim": "15:10",
+          "disciplina": "por"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "09:00",
+          "fim": "10:00",
+          "disciplina": "ef"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "10:15",
+          "fim": "11:15",
+          "disciplina": "ef"
+        },
+        {
+          "dia": "2026-12-03",
+          "inicio": "11:15",
+          "fim": "12:15",
+          "disciplina": "por"
+        },
+        {
+          "dia": "2026-12-03",
           "inicio": "13:10",
           "fim": "14:10",
           "disciplina": "ing"
         },
         {
-          "dia": "2026-11-17",
+          "dia": "2026-12-03",
+          "inicio": "14:10",
+          "fim": "15:10",
+          "disciplina": "ing"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "09:00",
+          "fim": "10:00",
+          "disciplina": "ing"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "10:15",
+          "fim": "11:15",
+          "disciplina": "ing"
+        },
+        {
+          "dia": "2026-12-04",
+          "inicio": "11:15",
+          "fim": "12:15",
+          "disciplina": "mat"
+        },
+        {
+          "dia": "2026-12-04",
           "inicio": "14:10",
           "fim": "15:10",
           "disciplina": "sql",
           "modulo": "10788"
         },
         {
-          "dia": "2026-11-17",
-          "inicio": "15:10",
-          "fim": "16:10",
-          "disciplina": "sql",
-          "modulo": "10788"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "ing"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-18",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "ing"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-19",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "09:00",
-          "fim": "10:00",
-          "disciplina": "ing"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "10:15",
-          "fim": "11:15",
-          "disciplina": "ing"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "11:15",
-          "fim": "12:15",
-          "disciplina": "mat"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "13:10",
-          "fim": "14:10",
-          "disciplina": "por"
-        },
-        {
-          "dia": "2026-11-20",
-          "inicio": "14:10",
-          "fim": "15:10",
-          "disciplina": "sql",
-          "modulo": "10788"
-        },
-        {
-          "dia": "2026-11-20",
+          "dia": "2026-12-04",
           "inicio": "15:10",
           "fim": "16:10",
           "disciplina": "sql",
@@ -414,5 +339,8 @@
         }
       ]
     }
+  },
+  "feriados": {
+    "2026-12-01": "Restauração da Independência"
   }
 }
