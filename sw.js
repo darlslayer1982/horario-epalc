@@ -1,5 +1,5 @@
 // Service worker: a app abre sem internet; o horário vem da rede quando há ligação.
-const CACHE = "horario-epalc-v2";
+const CACHE = "horario-epalc-v3";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {

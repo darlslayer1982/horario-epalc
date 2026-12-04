@@ -58,7 +58,15 @@ header .wrap{display:grid;gap:12px;padding-block:14px 12px}
 .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .turma{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h1{font-family:var(--f-display);font-weight:800;font-size:32px;line-height:1;margin:0;letter-spacing:-.02em}
-.semana{color:var(--muted);font-size:14px}
+.turma{justify-content:space-between}
+.weeknav{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:2px;min-width:0}
+.weeknav button{font:inherit;font-size:20px;line-height:1;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.weeknav button:hover:not(:disabled){background:var(--surface)}
+.weeknav button:disabled{color:var(--line);cursor:default}
+.weeknav button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.semana{display:grid;text-align:center;padding-inline:4px;line-height:1.2;min-width:0}
+.semana b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.semana span{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 select{min-width:0;max-width:8.5rem;flex:0 1 auto;font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
@@ -139,7 +147,11 @@ footer p{margin:0;max-width:62ch}
     </div>
     <div class="turma">
       <h1 id="turmaNome">2-PI02</h1>
-      <span class="semana" id="semanaLbl"></span>
+      <div class="weeknav" role="group" aria-label="Mudar de semana">
+        <button id="wPrev" aria-label="Semana anterior">‹</button>
+        <div class="semana" id="semanaLbl" aria-live="polite"></div>
+        <button id="wNext" aria-label="Semana seguinte">›</button>
+      </div>
     </div>
     <div class="days" id="days" role="tablist" aria-label="Dias da semana"></div>
   </div>
@@ -205,17 +217,29 @@ const store = {
 /* ---------- Estado ---------- */
 let turma = null;
 let diaSel = null;
+let semanaSel = null;
 let vista = store.get("epalc-vista") === "semana" ? "semana" : "dia";
 
-function aulasDaTurma(){
-  return HORARIOS[turma].aulas.map(({dia, inicio:ini, fim, disciplina:disc, modulo}) => ({
+function semanasDaTurma(){ return Object.keys(HORARIOS[turma].semanas || {}).sort(); }
+function segundaDe(d){ const x = new Date(d); x.setHours(12,0,0,0); x.setDate(x.getDate() - ((x.getDay()+6)%7)); return ymd(x); }
+function semanaInicial(){
+  const ws = semanasDaTurma(); if(!ws.length) return null;
+  const hoje = new Date();
+  const alvo = new Date(hoje); if(hoje.getDay()===6 || hoje.getDay()===0) alvo.setDate(hoje.getDate() + 3);
+  const k = segundaDe(alvo);
+  return ws.includes(k) ? k : (ws.find(w => w > k) || ws[ws.length-1]);
+}
+function aulasDaTurma(semana){
+  const sem = HORARIOS[turma].semanas || {};
+  const lista = semana ? (sem[semana] || []) : Object.values(sem).flat();
+  return lista.map(({dia, inicio:ini, fim, disciplina:disc, modulo}) => ({
     dia, ini, fim, disc, modulo,
     d: DISCIPLINAS[disc] || { nome: disc, abrev: disc, cor: "--c2" },
     start: toDate(dia,ini), end: toDate(dia,fim)
   })).sort((a,b) => a.start - b.start);
 }
 function diasDaSemana(){
-  const base = new Date(`${HORARIOS[turma].semana}T12:00:00`);
+  const base = new Date(`${semanaSel}T12:00:00`);
   return Array.from({length:5}, (_,i) => { const d = new Date(base); d.setDate(base.getDate()+i); return d; });
 }
 
@@ -225,7 +249,7 @@ function renderTurmas(){
   sel.innerHTML = Object.keys(HORARIOS).map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("")
     + `<option disabled>Mais turmas em breve</option>`;
   sel.value = turma;
-  sel.onchange = () => { turma = sel.value; store.set("epalc-turma", turma); diaSel = null; renderAll(); };
+  sel.onchange = () => { turma = sel.value; store.set("epalc-turma", turma); diaSel = null; semanaSel = semanaInicial(); renderAll(); };
 }
 
 function renderDias(){
@@ -233,7 +257,14 @@ function renderDias(){
   const dias = diasDaSemana();
   const f = dias[0], l = dias[4];
   $("#turmaNome").textContent = turma;
-  $("#semanaLbl").textContent = `Semana de ${f.getDate()}${f.getMonth()!==l.getMonth() ? " " + MESES[f.getMonth()] : ""} a ${l.getDate()} ${MESES[l.getMonth()]} ${l.getFullYear()}`;
+  const atual = segundaDe(new Date());
+  const prox = (() => { const x = new Date(`${atual}T12:00:00`); x.setDate(x.getDate()+7); return ymd(x); })();
+  const nome = semanaSel === atual ? "Esta semana" : semanaSel === prox ? "Próxima semana" : semanaSel < atual ? "Semana passada" : "Semana";
+  $("#semanaLbl").innerHTML = `<b>${nome}</b><span>${f.getDate()}${f.getMonth()!==l.getMonth() ? " " + MESES[f.getMonth()] : ""} a ${l.getDate()} ${MESES[l.getMonth()]}</span>`;
+  const ws = semanasDaTurma(), i = ws.indexOf(semanaSel);
+  $("#wPrev").disabled = i <= 0;
+  $("#wNext").disabled = i < 0 || i >= ws.length - 1;
+  $("#wNext").title = $("#wNext").disabled ? "O horário da semana seguinte ainda não foi publicado" : "";
 
   const keys0 = dias.map(ymd);
   if(!diaSel || !keys0.includes(diaSel)){
@@ -323,7 +354,7 @@ function renderSemana(){
   const dias = diasDaSemana();
   const keys = dias.map(ymd);
   const hoje = ymd(new Date());
-  const aulas = aulasDaTurma();
+  const aulas = aulasDaTurma(semanaSel);
   const slots = [...new Set(aulas.map(a => a.ini))].sort();
 
   let html = `<thead><tr><th></th>${dias.map(d => `<th class="${ymd(d)===hoje?"today":""}">${DIAS_CURTOS[d.getDay()]} ${d.getDate()}</th>`).join("")}</tr></thead><tbody>`;
@@ -357,6 +388,14 @@ function renderAll(){ renderTurmas(); renderDias(); renderNext(); renderDia(); r
 
 $("#vDia").onclick = () => setVista("dia");
 $("#vSemana").onclick = () => setVista("semana");
+function mudarSemana(delta){
+  const ws = semanasDaTurma(), i = ws.indexOf(semanaSel) + delta;
+  if(i < 0 || i >= ws.length) return;
+  semanaSel = ws[i]; diaSel = null;
+  renderDias(); renderDia(); renderSemana();
+}
+$("#wPrev").onclick = () => mudarSemana(-1);
+$("#wNext").onclick = () => mudarSemana(1);
 function renderFonte(){
   const t = META && META.atualizado ? new Date(META.atualizado) : null;
   const quando = t ? `${t.getDate()} ${MESES[t.getMonth()]}, ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")}` : "";
@@ -387,9 +426,13 @@ function aplicar(data){
   for(const [k, v] of Object.entries(data.disciplinas || {})){
     DISCIPLINAS[k] = { ...v, cor: `--c${v.cor || 2}` };
   }
-  HORARIOS = data.turmas || {};
+  HORARIOS = {};
+  for(const [t, td] of Object.entries(data.turmas || {})){
+    HORARIOS[t] = td.semanas ? td : { semanas: td.semana ? { [td.semana]: td.aulas || [] } : {} };
+  }
   const guardada = store.get("epalc-turma");
   if(!turma || !HORARIOS[turma]) turma = HORARIOS[guardada] ? guardada : Object.keys(HORARIOS)[0];
+  if(!semanaSel || !semanasDaTurma().includes(semanaSel)) semanaSel = semanaInicial();
 }
 
 async function boot(){
