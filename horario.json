@@ -1,6 +1,6 @@
 {
   "versao": 2,
-  "atualizado": "2026-12-04T14:34:00+00:00",
+  "atualizado": "2026-12-11T15:59:00+00:00",
   "fonte": "Horário semanal da escola",
   "disciplinas": {
     "sql": {
@@ -62,6 +62,11 @@
       "nome": "Educação Física",
       "abrev": "EF",
       "cor": 9
+    },
+    "aspnet": {
+      "nome": "Programação ASP.NET",
+      "abrev": "ASP.NET",
+      "cor": 7
     }
   },
   "turmas": {
@@ -469,6 +474,184 @@
             "fim": "16:10",
             "disciplina": "sql",
             "modulo": "10788"
+          }
+        ],
+        "2026-12-14": [
+          {
+            "dia": "2026-12-14",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-14",
+            "inicio": "10:15",
+            "fim": "11:15",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-14",
+            "inicio": "11:15",
+            "fim": "12:15",
+            "disciplina": "mat"
+          },
+          {
+            "dia": "2026-12-14",
+            "inicio": "13:10",
+            "fim": "14:10",
+            "disciplina": "ai"
+          },
+          {
+            "dia": "2026-12-14",
+            "inicio": "14:10",
+            "fim": "15:10",
+            "disciplina": "ai"
+          },
+          {
+            "dia": "2026-12-14",
+            "inicio": "15:10",
+            "fim": "16:10",
+            "disciplina": "ai"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "disciplina": "mat"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "10:15",
+            "fim": "11:15",
+            "disciplina": "mat"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "11:15",
+            "fim": "12:15",
+            "disciplina": "ing"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "13:10",
+            "fim": "14:10",
+            "disciplina": "ing"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "14:10",
+            "fim": "15:10",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-15",
+            "inicio": "15:10",
+            "fim": "16:10",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-16",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-16",
+            "inicio": "10:15",
+            "fim": "11:15",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-16",
+            "inicio": "11:15",
+            "fim": "12:15",
+            "disciplina": "ef"
+          },
+          {
+            "dia": "2026-12-16",
+            "inicio": "13:10",
+            "fim": "14:10",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-16",
+            "inicio": "14:10",
+            "fim": "15:10",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "disciplina": "ef"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "10:15",
+            "fim": "11:15",
+            "disciplina": "ef"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "11:15",
+            "fim": "12:15",
+            "disciplina": "mat"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "13:10",
+            "fim": "14:10",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "14:10",
+            "fim": "15:10",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-17",
+            "inicio": "15:10",
+            "fim": "16:10",
+            "disciplina": "ing"
+          },
+          {
+            "dia": "2026-12-18",
+            "inicio": "09:00",
+            "fim": "10:00",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-18",
+            "inicio": "10:15",
+            "fim": "11:15",
+            "disciplina": "por"
+          },
+          {
+            "dia": "2026-12-18",
+            "inicio": "11:15",
+            "fim": "12:15",
+            "disciplina": "ing"
+          },
+          {
+            "dia": "2026-12-18",
+            "inicio": "14:10",
+            "fim": "15:10",
+            "disciplina": "aspnet",
+            "modulo": "10792"
+          },
+          {
+            "dia": "2026-12-18",
+            "inicio": "15:10",
+            "fim": "16:10",
+            "disciplina": "aspnet",
+            "modulo": "10792"
           }
         ]
       }
